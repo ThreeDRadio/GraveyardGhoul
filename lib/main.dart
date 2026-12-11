@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:ghoul/cli.dart';
 import 'package:ghoul/database/message_library.dart';
 import 'package:ghoul/database/music_library.dart';
 import 'package:ghoul/filesystem/external_file_manager.dart';
@@ -29,10 +30,16 @@ void main(List<String> args) async {
   final configFile = await File('./config.yaml').readAsString();
   final config = loadYaml(configFile);
 
-  if (args.contains('--autoplay')) {
+  final argParser = configureArgs();
+  final cli = argParser.parse(args);
+
+  print('Graveyard Ghoul');
+  print(argParser.usage);
+
+  final autoPlay = cli.flag(cliAutoplay);
+  if (autoPlay) {
     print('Autoplay');
   }
-  final bool autoPlay = args.contains('--autoplay');
 
   final libraryDb = await Connection.open(
     Endpoint(
@@ -103,6 +110,7 @@ void main(List<String> args) async {
     auth: config['logger']['auth'],
     baseUrl: config['logger']['baseURL'],
     showId: config['logger']['showID'],
+    announcerName: cli.option(cliAnnouncerName) ?? 'Graveyard Ghoul',
     http: Dio(),
   );
 

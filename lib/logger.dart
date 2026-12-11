@@ -4,15 +4,16 @@ import 'package:intl/intl.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 class PlaylistLogger {
-  PlaylistLogger({
-    required this.auth,
-    required this.baseUrl,
-    required this.showId,
-    required this.http,
-  });
+  PlaylistLogger(
+      {required this.auth,
+      required this.baseUrl,
+      required this.showId,
+      required this.http,
+      this.announcerName = 'Graveyard Ghoul'});
 
   final String baseUrl;
   final String showId;
+  final String announcerName;
   final String auth;
   final Dio http;
 
@@ -28,9 +29,8 @@ class PlaylistLogger {
       final data = {
         'show': showId,
         'date': dateFormat.format(DateTime.now()),
-        'notes':
-            'Ghoul Testing started at ${DateFormat.jm().format(DateTime.now())}',
-        'host': 'Graveyard Ghoul V2'
+        'notes': 'Started at ${DateFormat.jm().format(DateTime.now())}',
+        'host': announcerName
       };
 
       final response = await http.post(
